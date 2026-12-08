@@ -6,6 +6,8 @@
   : Check if census API is working
 - [`check_coefficients()`](https://kamrynmansfield.github.io/TRiP/reference/check_coefficients.md)
   : Check model coefficient reasonableness
+- [`check_dependencies()`](https://kamrynmansfield.github.io/TRiP/reference/check_dependencies.md)
+  : Check the servers that the app depends on
 - [`combine_acs_data()`](https://kamrynmansfield.github.io/TRiP/reference/combine_acs_data.md)
   : Organize Pulled ACS Data
 - [`create_final_acs_data()`](https://kamrynmansfield.github.io/TRiP/reference/create_final_acs_data.md)

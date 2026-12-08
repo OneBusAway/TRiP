@@ -73,10 +73,18 @@ visualization, and export.</p>
 so the cap is raised to 200 MB unless <code>shiny.maxRequestSize</code> is already set
 (for example by the deployment). <code><a href="get_gtfs_routes.html">get_gtfs_routes()</a></code> streams the feed, so
 large uploads don't need a matching amount of memory.</p>
+<p>The slow steps (the Census pull, the gas price pull, model fitting and
+forecasting) run in worker processes, so that one user does not block the
+other users of the same R process. The <code>TRIP_WORKERS</code> environment variable
+sets the number of worker processes. The default is 2, and 0 runs the slow
+steps in the server process.</p>
+<p>The app answers <code>ok</code> at the path <code>/healthz</code>. Use this path for the health
+check of the hosting platform and for an uptime monitor.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="app_ui.html">app_ui()</a></code> and <code><a href="app_server.html">app_server()</a></code> for the UI and server definitions.</p></div>
+    <div class="dont-index"><p><code><a href="app_ui.html">app_ui()</a></code> and <code><a href="app_server.html">app_server()</a></code> for the UI and server definitions,
+and <code><a href="check_dependencies.html">check_dependencies()</a></code> to check the servers the app gets data from.</p></div>
     </div>
 
     <div class="section level2">

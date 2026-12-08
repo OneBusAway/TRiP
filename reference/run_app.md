@@ -33,12 +33,23 @@ already set (for example by the deployment).
 streams the feed, so large uploads don't need a matching amount of
 memory.
 
+The slow steps (the Census pull, the gas price pull, model fitting and
+forecasting) run in worker processes, so that one user does not block
+the other users of the same R process. The `TRIP_WORKERS` environment
+variable sets the number of worker processes. The default is 2, and 0
+runs the slow steps in the server process.
+
+The app answers `ok` at the path `/healthz`. Use this path for the
+health check of the hosting platform and for an uptime monitor.
+
 ## See also
 
 [`app_ui()`](https://kamrynmansfield.github.io/TRiP/reference/app_ui.md)
 and
 [`app_server()`](https://kamrynmansfield.github.io/TRiP/reference/app_server.md)
-for the UI and server definitions.
+for the UI and server definitions, and
+[`check_dependencies()`](https://kamrynmansfield.github.io/TRiP/reference/check_dependencies.md)
+to check the servers the app gets data from.
 
 ## Examples
 

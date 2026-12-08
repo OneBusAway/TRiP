@@ -3,7 +3,9 @@
 Downloads the fixed set of ACS 5-year variables the TRiP model relies
 on, at the census tract level, for every county the routes pass through.
 One API call is made per year so that each year can be matched to the
-tract vintage of the same year.
+tract vintage of the same year. Each year that downloads is kept in the
+Census cache, so a later call for the same counties and year does not
+use the API.
 
 ## Usage
 
@@ -32,10 +34,10 @@ pull_acs_data(county_sf, years = 2024, key = NULL)
 
 A named list with one element per year holding a long-format
 `tidycensus` data frame (with geometry), plus a final `errors` element
-listing any years that failed to download.
-[`app_server()`](https://kamrynmansfield.github.io/TRiP/reference/app_server.md)
-checks for a non-empty `errors` element and warns the user rather than
-proceeding.
+listing any years that failed to download. The `error_messages`
+attribute gives the cause for each failed year, and each cause is also
+written to the server log. Check for an `errors` element before you use
+the list.
 
 ## Details
 

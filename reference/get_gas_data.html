@@ -49,7 +49,8 @@
 <span>  <span class="va">end_year</span>,</span>
 <span>  <span class="va">api_key</span>,</span>
 <span>  region <span class="op">=</span> <span class="st">"NUS"</span>,</span>
-<span>  product <span class="op">=</span> <span class="st">"EPM0"</span></span>
+<span>  product <span class="op">=</span> <span class="st">"EPM0"</span>,</span>
+<span>  timeout_sec <span class="op">=</span> <span class="fl">30</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -86,10 +87,16 @@ Defaults to U.S. average.</p></dd>
 <dd><p>EIA product code: "EPMR" = regular grade, "EPMM" = midgrade,
 "EPMP" = premium, "EPM0" = all grades. Defaults to all_grades.</p></dd>
 
+
+<dt id="arg-timeout-sec">timeout_sec<a class="anchor" aria-label="anchor" href="#arg-timeout-sec"></a></dt>
+<dd><p>The number of seconds to wait for the EIA API.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>tibble with columns: gas_price, month, year</p>
+    <p>tibble with columns: gas_price, month, year. The function stops
+with an error if the EIA API cannot be reached, refuses the request, or
+returns no data. The caller logs the error.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

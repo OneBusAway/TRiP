@@ -87,16 +87,394 @@
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"KamrynMansfield/TRiP"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="file-structure">File Structure<a class="anchor" aria-label="anchor" href="#file-structure"></a>
+<h2 id="where-the-code-is">Where the Code Is<a class="anchor" aria-label="anchor" href="#where-the-code-is"></a>
 </h2>
-<p>Explain where to find the shiny app UI and Server codes.</p>
-<p>Explain how each R function is it’s only script inside the R folder.</p>
-<p>Go to the reference tab to view documentation for each function.</p>
+<p>The app is an R package. All the R code is in the <code>R</code> folder.</p>
+<ul>
+<li>
+<code>R/app_ui.R</code> contains the user interface.</li>
+<li>
+<code>R/app_server.R</code> contains the server logic for the eight steps of the app.</li>
+<li>
+<code>R/run_app.R</code> starts the app.</li>
+<li>Each other file in <code>R</code> contains one function, or a small group of related functions.</li>
+<li>
+<code>tests/testthat</code> contains the tests.</li>
+</ul>
+<p>The reference tab of the documentation site describes each exported function.</p>
 </div>
 <div class="section level2">
-<h2 id="shiny-app">Shiny App<a class="anchor" aria-label="anchor" href="#shiny-app"></a>
+<h2 id="local-development">Local Development<a class="anchor" aria-label="anchor" href="#local-development"></a>
 </h2>
-<p>Details of the coding behind the app.</p>
+<div class="section level3">
+<h3 id="prerequisites">Prerequisites<a class="anchor" aria-label="anchor" href="#prerequisites"></a>
+</h3>
+<ul>
+<li>R 4.1 or later. Production uses R 4.6.2.</li>
+<li>Google Chrome, if you want to run the browser tests.</li>
+<li>Docker, if you want to build the production image.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="set-up">Set Up<a class="anchor" aria-label="anchor" href="#set-up"></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>Clone the repository and open the folder in R.</p></li>
+<li>
+<p>Install the dependencies:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/local_install_deps.html" class="external-link">local_install_deps</a></span><span class="op">(</span>dependencies <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+</li>
+<li><p>Copy <code>.Renviron.example</code> to <code>.Renviron</code>.</p></li>
+<li><p>Put your API keys in <code>.Renviron</code>. The file tells you where to get each key.</p></li>
+<li><p>Start R again. R reads <code>.Renviron</code> only when it starts.</p></li>
+</ol>
+<p>Git ignores <code>.Renviron</code>. Do not commit your keys.</p>
+</div>
+<div class="section level3">
+<h3 id="run-the-app">Run the App<a class="anchor" aria-label="anchor" href="#run-the-app"></a>
+</h3>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>This command runs <code>app.R</code>, which loads the package from the source files and calls <code><a href="reference/run_app.html">run_app()</a></code>.</p>
+</div>
+<div class="section level3">
+<h3 id="run-the-tests">Run the Tests<a class="anchor" aria-label="anchor" href="#run-the-tests"></a>
+</h3>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">testthat</span><span class="fu">::</span><span class="fu"><a href="https://testthat.r-lib.org/reference/test_package.html" class="external-link">test_local</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<ul>
+<li>The tests do not use the internet and do not need API keys.</li>
+<li>The browser tests (<code>tests/testthat/test-e2e.R</code>) run the complete workflow in Chrome. If Chrome is not installed, these tests are skipped.</li>
+<li>GitHub Actions runs all the tests for each pull request. It also builds the production image and starts the app in it.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="run-the-production-image">Run the Production Image<a class="anchor" aria-label="anchor" href="#run-the-production-image"></a>
+</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> trip .</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-p</span> 10000:10000 <span class="at">--env-file</span> .Renviron trip</span></code></pre></div>
+<p>Then open <a href="http://localhost:10000" class="external-link uri">http://localhost:10000</a>.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="settings">Settings<a class="anchor" aria-label="anchor" href="#settings"></a>
+</h2>
+<p>The app reads its settings from environment variables.</p>
+<table class="table">
+<colgroup>
+<col width="25%">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+</colgroup>
+<thead><tr>
+<th>Variable</th>
+<th>Necessary</th>
+<th>Default</th>
+<th>Function</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>CENSUS_API_KEY</code></td>
+<td>Recommended</td>
+<td>none</td>
+<td>The Census API key that all users share.</td>
+</tr>
+<tr>
+<td><code>EIA_API_KEY</code></td>
+<td>Recommended</td>
+<td>none</td>
+<td>The EIA API key, for gas prices.</td>
+</tr>
+<tr>
+<td><code>CARTO_API_KEY</code></td>
+<td>No</td>
+<td>none</td>
+<td>The key for the base map on the GTFS step.</td>
+</tr>
+<tr>
+<td><code>TRIP_WORKERS</code></td>
+<td>No</td>
+<td><code>2</code></td>
+<td>The number of worker processes for the slow steps.</td>
+</tr>
+<tr>
+<td><code>TRIP_TASK_TIMEOUT_SEC</code></td>
+<td>No</td>
+<td><code>600</code></td>
+<td>The time limit for one slow step, in seconds.</td>
+</tr>
+<tr>
+<td><code>TRIP_CACHE_DIR</code></td>
+<td>No</td>
+<td>The R user cache. <code>/var/cache/trip</code> in the image.</td>
+<td>The directory for cached Census data.</td>
+</tr>
+<tr>
+<td><code>TRIP_CACHE_MAX_MB</code></td>
+<td>No</td>
+<td><code>1024</code></td>
+<td>The maximum size of the Census cache, in MB.</td>
+</tr>
+<tr>
+<td><code>PORT</code></td>
+<td>No</td>
+<td><code>10000</code></td>
+<td>The port that the app listens on in the image. Render sets it.</td>
+</tr>
+</tbody>
+</table>
+<div class="section level3">
+<h3 id="if-there-is-no-census-key-on-the-server">If There Is No Census Key on the Server<a class="anchor" aria-label="anchor" href="#if-there-is-no-census-key-on-the-server"></a>
+</h3>
+<p>If <code>CENSUS_API_KEY</code> is not set, the app asks each user for a Census API key on the GTFS step.</p>
+<ul>
+<li>The app makes one small request to make sure that the key is correct.</li>
+<li>The app uses the key only for the session of that user.</li>
+<li>The app does not save the key and does not write it to the log.</li>
+</ul>
+<p>If <code>CENSUS_API_KEY</code> is set, users do not see the key field. The app does not check the server key when it starts. If the server key is incorrect, the Census step fails and the error dialog tells the user to contact the site administrator.</p>
+</div>
+<div class="section level3">
+<h3 id="if-there-is-no-eia-key-on-the-server">If There Is No EIA Key on the Server<a class="anchor" aria-label="anchor" href="#if-there-is-no-eia-key-on-the-server"></a>
+</h3>
+<p>If <code>EIA_API_KEY</code> is not set, the app does not get gas prices, and the model does not use gas price.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="deploy-to-render">Deploy to Render<a class="anchor" aria-label="anchor" href="#deploy-to-render"></a>
+</h2>
+<p>Production runs on <a href="https://render.com" class="external-link">Render</a> from the <code>main</code> branch of <code>OneBusAway/TRiP</code>. Two files in the repository control the deployment:</p>
+<ul>
+<li>
+<code>Dockerfile</code> builds the image. It sets the R version and installs the R packages.</li>
+<li>
+<code>render.yaml</code> is the Render Blueprint. It sets the plan, the health check and the environment variables.</li>
+</ul>
+<div class="section level3">
+<h3 id="create-the-service">Create the Service<a class="anchor" aria-label="anchor" href="#create-the-service"></a>
+</h3>
+<p>Do this procedure one time.</p>
+<ol style="list-style-type: decimal">
+<li>In the Render Dashboard, select <strong>New</strong>, then <strong>Blueprint</strong>.</li>
+<li>Connect the <code>OneBusAway/TRiP</code> repository. Render reads <code>render.yaml</code>.</li>
+<li>Enter the values of <code>CENSUS_API_KEY</code> and <code>EIA_API_KEY</code>. <code>CARTO_API_KEY</code> is optional.</li>
+<li>Apply the Blueprint. Render builds the image and starts the app.</li>
+<li>Open the URL of the service and do the complete workflow one time: screening, ridership upload, GTFS upload, Census data, model, forecast, plots, CSV export and Excel export.</li>
+<li>In the GitHub repository, set the variable <code>PRODUCTION_URL</code> to the URL of the service. Set the secret <code>EIA_API_KEY</code> too. The monitor workflow uses the two values.</li>
+</ol>
+<p>The API keys are secrets in Render. They are not in the repository and they are not in the image.</p>
+</div>
+<div class="section level3">
+<h3 id="deploy-a-change">Deploy a Change<a class="anchor" aria-label="anchor" href="#deploy-a-change"></a>
+</h3>
+<p>Merge the change into <code>main</code>. Render deploys the commit after its GitHub Actions checks pass. Render sends traffic to the new version only after <code>/healthz</code> answers.</p>
+</div>
+<div class="section level3">
+<h3 id="change-the-r-version-or-the-packages">Change the R Version or the Packages<a class="anchor" aria-label="anchor" href="#change-the-r-version-or-the-packages"></a>
+</h3>
+<ul>
+<li>To change the R version, change the <code>FROM</code> line in <code>Dockerfile</code>.</li>
+<li>To add or remove a package, change <code>Imports</code> in <code>DESCRIPTION</code>. The image installs the packages in that list.</li>
+<li>The repository has no <code>manifest.json</code> file. Posit Connect Cloud used that file, and it had to be made again with <code>rsconnect::writeManifest()</code> after each change. The <code>Dockerfile</code> replaces it.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="processes">Processes<a class="anchor" aria-label="anchor" href="#processes"></a>
+</h3>
+<p>One instance runs these processes:</p>
+<ul>
+<li>One server process. It serves all the users.</li>
+<li>
+<code>TRIP_WORKERS</code> worker processes. They do the slow steps: the Census data, the gas prices, the models, the forecast and the plot files.</li>
+</ul>
+<p>While a worker does a slow step for one user, the server process continues to answer the other users. If more users start slow steps than there are workers, the steps wait in a queue.</p>
+<ul>
+<li>Each slow step has a time limit (<code>TRIP_TASK_TIMEOUT_SEC</code>). The time that a step waits in the queue is not part of the limit.</li>
+<li>If a worker process dies (for example, because the instance has no memory left), the step that it was doing fails. The app starts a new worker for the next step and writes a <code>[TRiP] ERROR step=workers</code> line to the log.</li>
+</ul>
+<p>Keep <code>numInstances</code> at <code>1</code> in <code>render.yaml</code>. A user’s session must stay on one instance, and Render does not send all the requests of a session to the same instance. To serve more users, select a larger plan and increase <code>TRIP_WORKERS</code>.</p>
+</div>
+<div class="section level3">
+<h3 id="instance-size">Instance Size<a class="anchor" aria-label="anchor" href="#instance-size"></a>
+</h3>
+<p>The plan in <code>render.yaml</code> is <code>2c-4g</code>: 2 CPU and 4 GB of memory. These measurements are the basis for that selection. They were made in the production image with real data from the Census API.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Measurement</th>
+<th>Memory</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>One R process with the package loaded</td>
+<td>280 MB</td>
+</tr>
+<tr>
+<td>The instance with no users (server and 2 workers)</td>
+<td>735 MB</td>
+</tr>
+<tr>
+<td>First county lookup in the server process (one time)</td>
+<td>+ 210 MB</td>
+</tr>
+<tr>
+<td>One worker, small agency: Census data, model and forecast</td>
+<td>310 MB</td>
+</tr>
+<tr>
+<td>One worker, large agency: Census data, model and forecast</td>
+<td>420 MB to 600 MB</td>
+</tr>
+<tr>
+<td>The instance, with two large agencies in the slow steps at the same time</td>
+<td>1,980 MB</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The small agency has 30 routes in 2 counties, with 3 years of ridership (4 years of Census data).</li>
+<li>The large agency is King County Metro: 142 routes in 3 counties, with 5 years of ridership (6 years of Census data). This is larger than the agencies the app is made for.</li>
+</ul>
+<p>The peak of 1,980 MB is too near the limit of a 2 GB plan. The 4 GB plan leaves approximately 2 GB for more sessions and for uploads.</p>
+<p>If cost is more important than capacity, the <code>1c-2g</code> plan (1 CPU, 2 GB) is sufficient with <code>TRIP_WORKERS=1</code>. With one worker, a second user waits while the first user’s slow step runs. The server continues to answer.</p>
+<p>These are the times of the slow steps for the two agencies:</p>
+<table class="table">
+<colgroup>
+<col width="60%">
+<col width="20%">
+<col width="20%">
+</colgroup>
+<thead><tr>
+<th>Step</th>
+<th>Small agency</th>
+<th>Large agency</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Census data, first run</td>
+<td>11 s</td>
+<td>34 s</td>
+</tr>
+<tr>
+<td>Census data, later runs (from the cache)</td>
+<td>2 s</td>
+<td>12 s</td>
+</tr>
+<tr>
+<td>Default model</td>
+<td>0.3 s</td>
+<td>1.3 s</td>
+</tr>
+<tr>
+<td>5-year forecast</td>
+<td>2 s</td>
+<td>9 s</td>
+</tr>
+<tr>
+<td>Plot files (.zip)</td>
+<td>4 s</td>
+<td>20 s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="upload-limit">Upload Limit<a class="anchor" aria-label="anchor" href="#upload-limit"></a>
+</h3>
+<p>A user can upload files of up to 200 MB each. <code><a href="reference/run_app.html">run_app()</a></code> sets this limit with the <code>shiny.maxRequestSize</code> option. If that option is set before <code><a href="reference/run_app.html">run_app()</a></code> is called, the app does not change it.</p>
+<p>The app reads only <code>trips.txt</code> and <code>shapes.txt</code> from a GTFS zip file, a part at a time. A large <code>stop_times.txt</code> does not increase the memory use.</p>
+</div>
+<div class="section level3">
+<h3 id="census-cache">Census Cache<a class="anchor" aria-label="anchor" href="#census-cache"></a>
+</h3>
+<p>The app keeps the Census tables and the tract boundaries that it downloads in <code>TRIP_CACHE_DIR</code>. A later run for the same counties and years does not download them again. The cache contains only public Census data.</p>
+<p>On Render, the disk of an instance is erased at each deploy and each restart. The cache is then empty, and the first run for each agency downloads the data again. For the two agencies above, the cache used 112 MB.</p>
+<p>To keep the cache, attach a Render persistent disk at <code>/var/cache/trip</code>. Before you do this, read the Render documentation about disks: a service with a disk has a short stop of service at each deploy.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="monitoring">Monitoring<a class="anchor" aria-label="anchor" href="#monitoring"></a>
+</h2>
+<div class="section level3">
+<h3 id="health-check">Health Check<a class="anchor" aria-label="anchor" href="#health-check"></a>
+</h3>
+<p>The app answers <code>ok</code> at the path <code>/healthz</code>. The answer does not use the Census API or the EIA API, so it shows only if the app itself is in operation. Render calls this path. If the app does not answer, Render starts it again.</p>
+</div>
+<div class="section level3">
+<h3 id="scheduled-monitor">Scheduled Monitor<a class="anchor" aria-label="anchor" href="#scheduled-monitor"></a>
+</h3>
+<p>The GitHub Actions workflow <code>monitor.yaml</code> runs two times each hour. It has two jobs:</p>
+<ul>
+<li>
+<code>uptime</code> calls <code>/healthz</code> on <code>PRODUCTION_URL</code>.</li>
+<li>
+<code>dependencies</code> calls the Census API, the TIGER download server and the EIA API.</li>
+</ul>
+<p>If a job fails, GitHub sends an email to the person who last changed the workflow file.</p>
+<ul>
+<li>If only <code>uptime</code> fails, the app has a problem.</li>
+<li>If <code>dependencies</code> fails, one of the outside servers has a problem. The Census step or the gas prices can fail until that server is in operation again.</li>
+</ul>
+<p>GitHub can start a scheduled run late. If you must know about a stop of service in a few minutes, add an external uptime monitor that calls <code>/healthz</code>.</p>
+</div>
+<div class="section level3">
+<h3 id="server-log">Server Log<a class="anchor" aria-label="anchor" href="#server-log"></a>
+</h3>
+<p>The app writes one line to the log each time it catches an error. The line has this form:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>[TRiP] ERROR step<span class="ot">=</span><span class="er">&lt;</span>step<span class="sc">&gt;</span> session<span class="ot">=</span><span class="er">&lt;</span>id<span class="sc">&gt;</span> <span class="er">&lt;</span>name<span class="sc">&gt;=</span><span class="er">&lt;</span>value<span class="sc">&gt;</span><span class="er">:</span> <span class="er">&lt;</span>cause<span class="sc">&gt;</span></span></code></pre></div>
+<ul>
+<li>
+<code>step</code> is the part of the app that failed, for example <code>gtfs_upload</code>, <code>tracts</code>, <code>acs</code> or <code>gas_prices</code>.</li>
+<li>
+<code>session</code> is a short random identifier. Use it to find all the lines of one session.</li>
+</ul>
+<p>To find errors, search the service log in the Render Dashboard for <code>[TRiP] ERROR</code>. Look at the log regularly. There is no automatic alert for these lines.</p>
+</div>
+<div class="section level3">
+<h3 id="check-the-outside-servers-by-hand">Check the Outside Servers by Hand<a class="anchor" aria-label="anchor" href="#check-the-outside-servers-by-hand"></a>
+</h3>
+<p>When a step fails, run this command in the Render Shell of the service, or in R on your computer:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'TRiP::check_dependencies()'</span></span></code></pre></div>
+<p>The result shows if the Census API, the TIGER download server and the EIA API are in operation.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="data-handling">Data Handling<a class="anchor" aria-label="anchor" href="#data-handling"></a>
+</h2>
+<p>This section is for agencies that use the app. It describes what the app does with your data.</p>
+<p><strong>Your files</strong></p>
+<ul>
+<li>You upload a ridership file and, optionally, a GTFS zip file.</li>
+<li>The server keeps each uploaded file in a temporary folder during your session.</li>
+<li>The server deletes the uploaded files when your session ends. Your session ends when you close the browser tab or lose the connection.</li>
+<li>The server deletes the files that it extracts from the GTFS zip file immediately after it reads them.</li>
+</ul>
+<p><strong>Your results</strong></p>
+<ul>
+<li>The model and the forecast are kept in the memory of the server only during your session.</li>
+<li>The server creates a download file (plots, CSV or Excel) when you ask for it, and deletes it after it sends it to you.</li>
+<li>The app has no database and no user accounts. After your session ends, the server has no copy of your data or your results.</li>
+<li>If you want to continue later, you must upload your files again.</li>
+</ul>
+<p><strong>What the server keeps</strong></p>
+<ul>
+<li>The server keeps a cache of public Census data (tables and tract boundaries for counties). The cache does not contain agency data.</li>
+<li>The server log records errors. A log line contains the name of the step, a random session identifier, the size of an uploaded file and the text of the error. It does not contain the contents of your files or your ridership numbers.</li>
+<li>Some R packages can leave short-lived working files in the temporary folder of the server. The server’s disk is erased at each restart and each deploy.</li>
+</ul>
+<p><strong>What other services receive</strong></p>
+<ul>
+<li>The U.S. Census Bureau receives the codes of the counties that your routes are in, and the years of your data.</li>
+<li>The U.S. Energy Information Administration (EIA) receives the code of your region and the dates of your data.</li>
+<li>Your browser gets the base map of the GTFS step directly from CARTO. CARTO can see the area of the map that you look at.</li>
+<li>No other service receives your ridership data or your GTFS file.</li>
+</ul>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
