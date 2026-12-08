@@ -68,6 +68,13 @@ visualization, and export.</p>
     <p>A Shiny app object. Called for its side effect of launching the app.</p>
     </div>
     <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Shiny caps uploads at 5 MB by default, which rejects most real GTFS feeds,
+so the cap is raised to 200 MB unless <code>shiny.maxRequestSize</code> is already set
+(for example by the deployment). <code><a href="get_gtfs_routes.html">get_gtfs_routes()</a></code> streams the feed, so
+large uploads don't need a matching amount of memory.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="app_ui.html">app_ui()</a></code> and <code><a href="app_server.html">app_server()</a></code> for the UI and server definitions.</p></div>
     </div>

@@ -54,7 +54,7 @@ shapes belonging to each route.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">get_gtfs_routes</span><span class="op">(</span><span class="va">gtfs_zip_file</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">get_gtfs_routes</span><span class="op">(</span><span class="va">gtfs_zip_file</span>, chunk_size <span class="op">=</span> <span class="fl">1e+05</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -62,7 +62,13 @@ shapes belonging to each route.</p>
 
 
 <dl><dt id="arg-gtfs-zip-file">gtfs_zip_file<a class="anchor" aria-label="anchor" href="#arg-gtfs-zip-file"></a></dt>
-<dd><p>Path to the agency's GTFS zip file.</p></dd>
+<dd><p>Path to the agency's GTFS zip file. The GTFS files may
+sit at the top level of the zip or inside a single folder.</p></dd>
+
+
+<dt id="arg-chunk-size">chunk_size<a class="anchor" aria-label="anchor" href="#arg-chunk-size"></a></dt>
+<dd><p>Number of rows of <code>trips.txt</code> and <code>shapes.txt</code> to read at
+a time.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -72,6 +78,14 @@ column and the unioned line geometry for that route, in EPSG:4326.
 The <code>route_id</code> values must match the <code>route_id</code> values in the uploaded
 ridership spreadsheet; <code><a href="app_server.html">app_server()</a></code> checks this and blocks the user if
 they disagree.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Only <code>trips.txt</code> and <code>shapes.txt</code> are extracted from the zip, and both are
+streamed <code>chunk_size</code> rows at a time keeping just the columns needed, so
+memory stays bounded however large the feed is. In particular the
+(typically largest) <code>stop_times.txt</code> is never read. Shapes that no trip
+uses, and trips without a shape, are ignored.</p>
     </div>
 
     <div class="section level2">

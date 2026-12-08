@@ -24,6 +24,15 @@ run_app(...)
 
 A Shiny app object. Called for its side effect of launching the app.
 
+## Details
+
+Shiny caps uploads at 5 MB by default, which rejects most real GTFS
+feeds, so the cap is raised to 200 MB unless `shiny.maxRequestSize` is
+already set (for example by the deployment).
+[`get_gtfs_routes()`](https://kamrynmansfield.github.io/TRiP/reference/get_gtfs_routes.md)
+streams the feed, so large uploads don't need a matching amount of
+memory.
+
 ## See also
 
 [`app_ui()`](https://kamrynmansfield.github.io/TRiP/reference/app_ui.md)
