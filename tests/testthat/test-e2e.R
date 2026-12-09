@@ -33,10 +33,20 @@ test_that("an agency can go from the screening questions to the exported forecas
     function() app$get_js("document.getElementById('shiny-notification-plotting_routes') !== null"),
     "the 'Plotting routes' message from the page", timeout = 5
   )
+  #    The removal has an animation. Wait for its end: it must not remove the
+  #    message of the upload below.
   app$run_js("Shiny.notifications.remove('plotting_routes');")
+  wait_until(
+    function() app$get_js("document.getElementById('shiny-notification-plotting_routes') === null"),
+    "the removal of the test message", timeout = 10
+  )
+  Sys.sleep(1)
 
   app$upload_file(upload_routes = zip_path)
-  expect_identical(app$get_js("document.querySelectorAll('#shiny-notification-plotting_routes').length"), 1L)
+  wait_until(
+    function() app$get_js("document.querySelectorAll('#shiny-notification-plotting_routes').length === 1"),
+    "one 'Plotting routes' message after the upload", timeout = 10
+  )
   click_when_ready(app, "get_acs")
   expect_false(app$get_js("document.querySelector('#api_key') !== null"))
   wait_for_tab(app, "pan_4")
