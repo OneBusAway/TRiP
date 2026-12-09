@@ -24,3 +24,17 @@ test_that("the message of the page and the message of the server are one notific
   expect_match(page, "id: 'plotting_routes'", fixed = TRUE)
   expect_match(server, 'id = "plotting_routes"', fixed = TRUE)
 })
+
+# The plots for a large agency take many seconds to draw. With no feedback, a
+# user clicks the button again, and each click starts the work again.
+
+test_that("the page makes the plots download button busy during the download", {
+  html <- htmltools::renderTags(app_ui())
+  page <- paste(html$head, html$html)
+
+  expect_match(page, "'#download_plots'", fixed = TRUE)
+  expect_match(page, "spinner-border", fixed = TRUE)
+  expect_match(page, "aria-disabled", fixed = TRUE)
+  # a click during the download does nothing
+  expect_match(page, "if (link.dataset.busy === '1'", fixed = TRUE)
+})

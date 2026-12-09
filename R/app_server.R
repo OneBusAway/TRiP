@@ -884,7 +884,10 @@ app_server <- function(input, output, session){
     showNotification(
       paste("Plotting routes. Please wait a moment."),
       type = "message",
-      duration = 20
+      duration = 20,
+      # the page shows this message first (app_ui.R). The same id makes the
+      # two one notification.
+      id = "plotting_routes"
     )
   }) |>
     bindEvent(input$upload_routes)
