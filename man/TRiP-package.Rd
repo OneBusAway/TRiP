@@ -33,7 +33,7 @@ Launch the application with \code{\link{run_app}()}.
 Useful links:
 \itemize{
   \item \url{https://github.com/KamrynMansfield/TRiP}
-  \item \url{https://kamrynmansfield.github.io/TRiP/}
+  \item \url{https://onebusaway.github.io/TRiP/}
   \item Report bugs at \url{https://github.com/KamrynMansfield/TRiP/issues}
 }
 

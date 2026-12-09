@@ -43,7 +43,7 @@ Imports:
     rlang,
     mirai (>= 2.2.0),
     promises
-URL: https://github.com/KamrynMansfield/TRiP, https://kamrynmansfield.github.io/TRiP/
+URL: https://github.com/KamrynMansfield/TRiP, https://onebusaway.github.io/TRiP/
 BugReports: https://github.com/KamrynMansfield/TRiP/issues
 Depends: 
     R (>= 4.1)

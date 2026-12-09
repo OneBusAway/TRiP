@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# TRiP <a href="https://kamrynmansfield.github.io/TRiP/"><img src="man/figures/logo.png" align="right" height="136" alt="TRiP website" /></a>
+# TRiP <a href="https://onebusaway.github.io/TRiP/"><img src="man/figures/logo.png" align="right" height="136" alt="TRiP website" /></a>
 
 <!-- badges: start -->
 
