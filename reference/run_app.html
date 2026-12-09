@@ -70,9 +70,11 @@ visualization, and export.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Shiny caps uploads at 5 MB by default, which rejects most real GTFS feeds,
-so the cap is raised to 200 MB unless <code>shiny.maxRequestSize</code> is already set
-(for example by the deployment). <code><a href="get_gtfs_routes.html">get_gtfs_routes()</a></code> streams the feed, so
-large uploads don't need a matching amount of memory.</p>
+so the cap is raised to 100 MB unless <code>shiny.maxRequestSize</code> is already
+set. The <code>TRIP_MAX_UPLOAD_MB</code> environment variable sets a different cap.
+100 MB is the largest request that Cloudflare lets through on its Free and
+Pro plans. <code><a href="get_gtfs_routes.html">get_gtfs_routes()</a></code> streams the feed, so large uploads don't
+need a matching amount of memory.</p>
 <p>The slow steps (the Census pull, the gas price pull, model fitting and
 forecasting) run in worker processes, so that one user does not block the
 other users of the same R process. The <code>TRIP_WORKERS</code> environment variable

@@ -219,10 +219,16 @@
 <td>The maximum size of the Census cache, in MB.</td>
 </tr>
 <tr>
+<td><code>TRIP_MAX_UPLOAD_MB</code></td>
+<td>No</td>
+<td><code>100</code></td>
+<td>The maximum size of one uploaded file, in MB.</td>
+</tr>
+<tr>
 <td><code>PORT</code></td>
 <td>No</td>
 <td><code>10000</code></td>
-<td>The port that the app listens on in the image. Render sets it.</td>
+<td>The port that the app listens on in the Docker image.</td>
 </tr>
 </tbody>
 </table>
@@ -244,41 +250,67 @@
 </div>
 </div>
 <div class="section level2">
-<h2 id="deploy-to-render">Deploy to Render<a class="anchor" aria-label="anchor" href="#deploy-to-render"></a>
+<h2 id="deploy-to-aws">Deploy to AWS<a class="anchor" aria-label="anchor" href="#deploy-to-aws"></a>
 </h2>
-<p>Production runs on <a href="https://render.com" class="external-link">Render</a> from the <code>main</code> branch of <code>OneBusAway/TRiP</code>. Two files in the repository control the deployment:</p>
+<p>Production runs on one AWS EC2 instance (<code>t4g.medium</code>, in <code>us-west-2</code>) behind Cloudflare.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>visitor <span class="ot">-&gt;</span> <span class="fu">Cloudflare</span> (DNS, TLS, WAF) <span class="sc">==</span> tunnel <span class="sc">==</span><span class="er">&gt;</span> EC2 instance</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>                                                      cloudflared   outbound connection to Cloudflare</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>                                                      trip.service  the app, on <span class="dv">127</span>.<span class="dv">0</span>.<span class="fl">0.1</span><span class="sc">:</span><span class="dv">10000</span></span></code></pre></div>
 <ul>
-<li>
-<code>Dockerfile</code> builds the image. It sets the R version and installs the R packages.</li>
-<li>
-<code>render.yaml</code> is the Render Blueprint. It sets the plan, the health check and the environment variables.</li>
+<li>The instance has no open inbound port and no SSH. Visitors come through a Cloudflare Tunnel.</li>
+<li>The instance starts from a machine image that has R, the R packages and the app in it.</li>
+<li>An Auto Scaling group of one instance starts a new instance if the instance fails.</li>
+<li>The API keys are in AWS Systems Manager Parameter Store. They are not in the repository and they are not in the image.</li>
+<li>Alarms go to PagerDuty.</li>
 </ul>
+<p>These directories control the deployment:</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Directory</th>
+<th>Contents</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>infra/</code></td>
+<td>The OpenTofu configuration for AWS, Cloudflare and PagerDuty.</td>
+</tr>
+<tr>
+<td><code>packer/</code></td>
+<td>The machine image: the Packer template, the install script and the systemd services.</td>
+</tr>
+<tr>
+<td><code>infra/runbooks/</code></td>
+<td>The procedures for operators. Start with <code>infra/runbooks/README.md</code>.</td>
+</tr>
+<tr>
+<td><code>.github/workflows/deploy.yaml</code></td>
+<td>Builds the image and replaces the instance.</td>
+</tr>
+</tbody>
+</table>
 <div class="section level3">
-<h3 id="create-the-service">Create the Service<a class="anchor" aria-label="anchor" href="#create-the-service"></a>
+<h3 id="create-production">Create Production<a class="anchor" aria-label="anchor" href="#create-production"></a>
 </h3>
-<p>Do this procedure one time.</p>
-<ol style="list-style-type: decimal">
-<li>In the Render Dashboard, select <strong>New</strong>, then <strong>Blueprint</strong>.</li>
-<li>Connect the <code>OneBusAway/TRiP</code> repository. Render reads <code>render.yaml</code>.</li>
-<li>Enter the values of <code>CENSUS_API_KEY</code> and <code>EIA_API_KEY</code>. <code>CARTO_API_KEY</code> is optional.</li>
-<li>Apply the Blueprint. Render builds the image and starts the app.</li>
-<li>Open the URL of the service and do the complete workflow one time: screening, ridership upload, GTFS upload, Census data, model, forecast, plots, CSV export and Excel export.</li>
-<li>In the GitHub repository, set the variable <code>PRODUCTION_URL</code> to the URL of the service. Set the secret <code>EIA_API_KEY</code> too. The monitor workflow uses the two values.</li>
-</ol>
-<p>The API keys are secrets in Render. They are not in the repository and they are not in the image.</p>
+<p>Do the procedure in <code>infra/runbooks/00-first-time-setup.md</code> one time.</p>
 </div>
 <div class="section level3">
 <h3 id="deploy-a-change">Deploy a Change<a class="anchor" aria-label="anchor" href="#deploy-a-change"></a>
 </h3>
-<p>Merge the change into <code>main</code>. Render deploys the commit after its GitHub Actions checks pass. Render sends traffic to the new version only after <code>/healthz</code> answers.</p>
+<p>Merge the change into <code>main</code>. After the tests pass, the <code>deploy.yaml</code> workflow builds a new image and replaces the instance. The app is out of operation for approximately 3 minutes, and the sessions that are open end.</p>
+<p>The same workflow runs each Sunday, to get the security updates of the week into the image.</p>
+<p>To roll back, see <code>infra/runbooks/04-deploy-and-roll-back.md</code>.</p>
 </div>
 <div class="section level3">
 <h3 id="change-the-r-version-or-the-packages">Change the R Version or the Packages<a class="anchor" aria-label="anchor" href="#change-the-r-version-or-the-packages"></a>
 </h3>
 <ul>
-<li>To change the R version, change the <code>FROM</code> line in <code>Dockerfile</code>.</li>
+<li>To change the R version, change <code>r_version</code> in <code>packer/trip.pkr.hcl</code> and the <code>FROM</code> line in <code>Dockerfile</code>. See <code>infra/runbooks/08-upgrade-r-or-os.md</code>.</li>
 <li>To add or remove a package, change <code>Imports</code> in <code>DESCRIPTION</code>. The image installs the packages in that list.</li>
-<li>The repository has no <code>manifest.json</code> file. Posit Connect Cloud used that file, and it had to be made again with <code>rsconnect::writeManifest()</code> after each change. The <code>Dockerfile</code> replaces it.</li>
+<li>The <code>Dockerfile</code> is not used in production. CI uses it to make sure that the app starts in a clean system, and you can use it on your computer.</li>
 </ul>
 </div>
 <div class="section level3">
@@ -295,12 +327,12 @@
 <li>Each slow step has a time limit (<code>TRIP_TASK_TIMEOUT_SEC</code>). The time that a step waits in the queue is not part of the limit.</li>
 <li>If a worker process dies (for example, because the instance has no memory left), the step that it was doing fails. The app starts a new worker for the next step and writes a <code>[TRiP] ERROR step=workers</code> line to the log.</li>
 </ul>
-<p>Keep <code>numInstances</code> at <code>1</code> in <code>render.yaml</code>. A user’s session must stay on one instance, and Render does not send all the requests of a session to the same instance. To serve more users, select a larger plan and increase <code>TRIP_WORKERS</code>.</p>
+<p>Run only one instance. All the requests of a user’s session must go to the same instance. To serve more users, select a larger instance type and increase <code>TRIP_WORKERS</code> (see <code>infra/runbooks/08-upgrade-r-or-os.md</code>).</p>
 </div>
 <div class="section level3">
 <h3 id="instance-size">Instance Size<a class="anchor" aria-label="anchor" href="#instance-size"></a>
 </h3>
-<p>The plan in <code>render.yaml</code> is <code>2c-4g</code>: 2 CPU and 4 GB of memory. These measurements are the basis for that selection. They were made in the production image with real data from the Census API.</p>
+<p>The instance type is <code>t4g.medium</code>: 2 CPU and 4 GB of memory. These measurements are the basis for that selection. They were made in the production image with real data from the Census API.</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -341,8 +373,8 @@
 <li>The small agency has 30 routes in 2 counties, with 3 years of ridership (4 years of Census data).</li>
 <li>The large agency is King County Metro: 142 routes in 3 counties, with 5 years of ridership (6 years of Census data). This is larger than the agencies the app is made for.</li>
 </ul>
-<p>The peak of 1,980 MB is too near the limit of a 2 GB plan. The 4 GB plan leaves approximately 2 GB for more sessions and for uploads.</p>
-<p>If cost is more important than capacity, the <code>1c-2g</code> plan (1 CPU, 2 GB) is sufficient with <code>TRIP_WORKERS=1</code>. With one worker, a second user waits while the first user’s slow step runs. The server continues to answer.</p>
+<p>The peak of 1,980 MB is too near the limit of a 2 GB instance. An instance with 4 GB leaves approximately 2 GB for more sessions and for uploads.</p>
+<p>If cost is more important than capacity, an instance with 2 GB (<code>t4g.small</code>) is sufficient with <code>TRIP_WORKERS=1</code>. In a test with a limit of 2 GB and one worker, two large agencies one after the other had a peak of 1,471 MB. With one worker, a second user waits while the first user’s slow step runs. The server continues to answer.</p>
 <p>These are the times of the slow steps for the two agencies:</p>
 <table class="table">
 <colgroup>
@@ -387,15 +419,14 @@
 <div class="section level3">
 <h3 id="upload-limit">Upload Limit<a class="anchor" aria-label="anchor" href="#upload-limit"></a>
 </h3>
-<p>A user can upload files of up to 200 MB each. <code><a href="reference/run_app.html">run_app()</a></code> sets this limit with the <code>shiny.maxRequestSize</code> option. If that option is set before <code><a href="reference/run_app.html">run_app()</a></code> is called, the app does not change it.</p>
+<p>A user can upload files of up to 100 MB each. <code>TRIP_MAX_UPLOAD_MB</code> sets a different limit. 100 MB is the largest request that Cloudflare lets through on its Free and Pro plans. <code><a href="reference/run_app.html">run_app()</a></code> sets this limit with the <code>shiny.maxRequestSize</code> option. If that option is set before <code><a href="reference/run_app.html">run_app()</a></code> is called, the app does not change it.</p>
 <p>The app reads only <code>trips.txt</code> and <code>shapes.txt</code> from a GTFS zip file, a part at a time. A large <code>stop_times.txt</code> does not increase the memory use.</p>
 </div>
 <div class="section level3">
 <h3 id="census-cache">Census Cache<a class="anchor" aria-label="anchor" href="#census-cache"></a>
 </h3>
 <p>The app keeps the Census tables and the tract boundaries that it downloads in <code>TRIP_CACHE_DIR</code>. A later run for the same counties and years does not download them again. The cache contains only public Census data.</p>
-<p>On Render, the disk of an instance is erased at each deploy and each restart. The cache is then empty, and the first run for each agency downloads the data again. For the two agencies above, the cache used 112 MB.</p>
-<p>To keep the cache, attach a Render persistent disk at <code>/var/cache/trip</code>. Before you do this, read the Render documentation about disks: a service with a disk has a short stop of service at each deploy.</p>
+<p>In production, the cache is on the disk of the instance (<code>/var/cache/trip</code>). It stays when the app or the instance restarts. A deploy replaces the instance, and the new instance has an empty cache. The first run for each agency then downloads the data again. For the two agencies above, the cache used 112 MB.</p>
 </div>
 </div>
 <div class="section level2">
@@ -404,7 +435,7 @@
 <div class="section level3">
 <h3 id="health-check">Health Check<a class="anchor" aria-label="anchor" href="#health-check"></a>
 </h3>
-<p>The app answers <code>ok</code> at the path <code>/healthz</code>. The answer does not use the Census API or the EIA API, so it shows only if the app itself is in operation. Render calls this path. If the app does not answer, Render starts it again.</p>
+<p>The app answers <code>ok</code> at the path <code>/healthz</code>. The answer does not use the Census API or the EIA API, so it shows only if the app itself is in operation. A watchdog on the instance calls this path each minute. If the app does not answer for 3 minutes, the watchdog starts it again. If that does not help, the instance is replaced.</p>
 </div>
 <div class="section level3">
 <h3 id="scheduled-monitor">Scheduled Monitor<a class="anchor" aria-label="anchor" href="#scheduled-monitor"></a>
@@ -421,26 +452,26 @@
 <li>If only <code>uptime</code> fails, the app has a problem.</li>
 <li>If <code>dependencies</code> fails, one of the outside servers has a problem. The Census step or the gas prices can fail until that server is in operation again.</li>
 </ul>
-<p>GitHub can start a scheduled run late. If you must know about a stop of service in a few minutes, add an external uptime monitor that calls <code>/healthz</code>.</p>
+<p>GitHub can start a scheduled run late. This monitor is a second check from outside AWS. The primary alerts are the CloudWatch alarms, which page the operator through PagerDuty when the app is down for 10 minutes. See <code>infra/runbooks/README.md</code>.</p>
 </div>
 <div class="section level3">
 <h3 id="server-log">Server Log<a class="anchor" aria-label="anchor" href="#server-log"></a>
 </h3>
 <p>The app writes one line to the log each time it catches an error. The line has this form:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>[TRiP] ERROR step<span class="ot">=</span><span class="er">&lt;</span>step<span class="sc">&gt;</span> session<span class="ot">=</span><span class="er">&lt;</span>id<span class="sc">&gt;</span> <span class="er">&lt;</span>name<span class="sc">&gt;=</span><span class="er">&lt;</span>value<span class="sc">&gt;</span><span class="er">:</span> <span class="er">&lt;</span>cause<span class="sc">&gt;</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>[TRiP] ERROR step<span class="ot">=</span><span class="er">&lt;</span>step<span class="sc">&gt;</span> session<span class="ot">=</span><span class="er">&lt;</span>id<span class="sc">&gt;</span> <span class="er">&lt;</span>name<span class="sc">&gt;=</span><span class="er">&lt;</span>value<span class="sc">&gt;</span><span class="er">:</span> <span class="er">&lt;</span>cause<span class="sc">&gt;</span></span></code></pre></div>
 <ul>
 <li>
 <code>step</code> is the part of the app that failed, for example <code>gtfs_upload</code>, <code>tracts</code>, <code>acs</code> or <code>gas_prices</code>.</li>
 <li>
 <code>session</code> is a short random identifier. Use it to find all the lines of one session.</li>
 </ul>
-<p>To find errors, search the service log in the Render Dashboard for <code>[TRiP] ERROR</code>. Look at the log regularly. There is no automatic alert for these lines.</p>
+<p>The log goes to the CloudWatch log group <code>/trip/prod/app</code>. To find errors, see <code>infra/runbooks/07-census-or-eia-outage.md</code>. An alarm sends a low-urgency alert to PagerDuty when there are 5 or more of these lines in 15 minutes.</p>
 </div>
 <div class="section level3">
 <h3 id="check-the-outside-servers-by-hand">Check the Outside Servers by Hand<a class="anchor" aria-label="anchor" href="#check-the-outside-servers-by-hand"></a>
 </h3>
-<p>When a step fails, run this command in the Render Shell of the service, or in R on your computer:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'TRiP::check_dependencies()'</span></span></code></pre></div>
+<p>When a step fails, run this command on the instance (<code>infra/runbooks/06-shell-access.md</code>), or in R on your computer:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'TRiP::check_dependencies()'</span></span></code></pre></div>
 <p>The result shows if the Census API, the TIGER download server and the EIA API are in operation.</p>
 </div>
 </div>
