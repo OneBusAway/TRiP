@@ -71,6 +71,75 @@ app_ui <- function() {
       }, TRIP_KEEPALIVE_MS);
     ")),
 
+      # Shows the "Plotting routes" message at the moment the GTFS upload is
+      # complete. The server shows the same message (the same id, so there is
+      # no duplicate), but it reads the file in the same step, and Shiny sends
+      # the message to the browser only at the end of that step. Without this
+      # script, the user sees nothing for some seconds.
+      tags$script(HTML("
+      $(document).on('shiny:inputchanged', function (event) {
+        if (event.name === 'upload_routes' && window.Shiny && Shiny.notifications) {
+          Shiny.notifications.show({
+            html: 'Plotting routes. Please wait a moment.',
+            type: 'message',
+            duration: 20000,
+            id: 'plotting_routes'
+          });
+        }
+      });
+    ")),
+
+      # The "Download Plots" button. A worker draws one plot for each route,
+      # which takes many seconds for a large agency. A usual download link
+      # gives no feedback during that time, and each click starts the work
+      # again. This script gets the file itself: the button is disabled and
+      # shows a spinner until the file is there, and a click during that time
+      # does nothing.
+      tags$script(HTML("
+      $(document).on('click', '#download_plots', function (event) {
+        var link = this;
+        event.preventDefault();
+        if (link.dataset.busy === '1' || !link.getAttribute('href')) return;
+
+        var label = link.innerHTML;
+        link.dataset.busy = '1';
+        link.classList.add('disabled');
+        link.setAttribute('aria-disabled', 'true');
+        link.innerHTML = '<span class=\\'spinner-border spinner-border-sm\\' aria-hidden=\\'true\\'></span> Preparing plots...';
+
+        fetch(link.href, {credentials: 'same-origin'})
+          .then(function (response) {
+            if (!response.ok) throw new Error('status ' + response.status);
+            var name = /filename=\"?([^\";]+)\"?/.exec(response.headers.get('Content-Disposition') || '');
+            return response.blob().then(function (blob) {
+              var url = URL.createObjectURL(blob);
+              var save = document.createElement('a');
+              save.href = url;
+              save.download = name ? name[1] : 'ridership_plots.zip';
+              document.body.appendChild(save);
+              save.click();
+              save.remove();
+              setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+            });
+          })
+          .catch(function () {
+            if (window.Shiny && Shiny.notifications) {
+              Shiny.notifications.show({
+                html: 'Unable to create the plots. Try again.',
+                type: 'error',
+                duration: 10000
+              });
+            }
+          })
+          .finally(function () {
+            link.innerHTML = label;
+            link.classList.remove('disabled');
+            link.removeAttribute('aria-disabled');
+            delete link.dataset.busy;
+          });
+      });
+    ")),
+
       # Custom CSS for the amber warning box on the Screening tab. The classes
       # defined here are applied in the renderUI() for output$textWarn1.
       tags$style(HTML("\

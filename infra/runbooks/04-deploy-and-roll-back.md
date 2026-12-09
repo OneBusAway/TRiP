@@ -51,6 +51,7 @@ aws autoscaling start-instance-refresh --auto-scaling-group-name trip-prod --pre
 | Step that failed | Usual cause | Action |
 |---|---|---|
 | configure-aws-credentials: "Not authorized to perform sts:AssumeRoleWithWebIdentity" | The role does not accept the name that GitHub gives this repository. | Run `gh api repos/OneBusAway/TRiP/actions/oidc/customization/sub`. Put the value of `sub_claim_prefix` in the variable `github_oidc_subject_prefix` (`infra/variables.tf`), and run `tofu apply`. |
+| The run is cancelled after 2 hours, in "Build the image" | The downloads in the image build were very slow. | Production is not changed. In **EC2**, **Instances**, terminate the instance with the name `trip-prod-image-build`, if there is one. In **EC2**, **Key Pairs**, delete the key pair with a name that starts with `packer_`. Then run the workflow again. |
 | Build the image | A package server did not answer, or the app does not start in the image. | Read the end of the step log. Production is not changed. Run the workflow again. If "The app did not answer /healthz" is in the log, the code has a problem: correct it. |
 | Replace the instance | AWS could not start the instance. | Run the workflow again. Then see [02](02-site-is-down.md). |
 | Make sure that the tests of this commit passed | The Sunday run found that the newest commit of `main` did not pass its tests. | Production is not changed. Correct `main`. Then run the workflow by hand. |

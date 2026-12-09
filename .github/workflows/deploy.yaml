@@ -51,7 +51,9 @@ jobs:
   deploy:
     if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # An image build is usually 15 minutes. It was 56 minutes one time, when
+    # the downloads of the operating system packages were slow.
+    timeout-minutes: 120
     permissions:
       id-token: write # to take the AWS role
       contents: read

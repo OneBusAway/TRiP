@@ -25,7 +25,28 @@ test_that("an agency can go from the screening questions to the exported forecas
 
   # 3. GTFS upload, then Census data. The server has a Census key, so the app
   #    does not ask the user for one.
+  #    The page shows "Plotting routes" itself when the upload is complete,
+  #    with no message from the server. The event below is the one that Shiny
+  #    raises at the end of an upload.
+  app$run_js("$(document).trigger($.Event('shiny:inputchanged', {name: 'upload_routes'}));")
+  wait_until(
+    function() app$get_js("document.getElementById('shiny-notification-plotting_routes') !== null"),
+    "the 'Plotting routes' message from the page", timeout = 5
+  )
+  #    The removal has an animation. Wait for its end: it must not remove the
+  #    message of the upload below.
+  app$run_js("Shiny.notifications.remove('plotting_routes');")
+  wait_until(
+    function() app$get_js("document.getElementById('shiny-notification-plotting_routes') === null"),
+    "the removal of the test message", timeout = 10
+  )
+  Sys.sleep(1)
+
   app$upload_file(upload_routes = zip_path)
+  wait_until(
+    function() app$get_js("document.querySelectorAll('#shiny-notification-plotting_routes').length === 1"),
+    "one 'Plotting routes' message after the upload", timeout = 10
+  )
   click_when_ready(app, "get_acs")
   expect_false(app$get_js("document.querySelector('#api_key') !== null"))
   wait_for_tab(app, "pan_4")
@@ -55,6 +76,31 @@ test_that("an agency can go from the screening questions to the exported forecas
     c("plot_ridership_1.png", "plot_ridership_2.png", "plot_ridership_all_routes.png")
   )
   expect_true(all(plots$Length > 0))
+
+  #    Two clicks on the button start one download. During the download, the
+  #    button is disabled and shows a spinner.
+  app$run_js("
+    window.tripDownloadRequests = 0;
+    var realFetch = window.fetch;
+    window.fetch = function () { window.tripDownloadRequests += 1; return realFetch.apply(this, arguments); };
+  ")
+  during <- app$get_js("
+    (function () {
+      var link = document.getElementById('download_plots');
+      link.click();
+      link.click();
+      return link.getAttribute('aria-disabled') + '|' + link.querySelectorAll('.spinner-border').length;
+    })()
+  ")
+  expect_identical(during, "true|1")
+  wait_until(
+    function() app$get_js("document.getElementById('download_plots').getAttribute('aria-disabled') === null"),
+    "the end of the plots download"
+  )
+  expect_identical(app$get_js("window.tripDownloadRequests"), 1L)
+  expect_identical(app$get_js("document.querySelectorAll('#download_plots .spinner-border').length"), 0L)
+  expect_match(app$get_js("document.getElementById('download_plots').textContent"), "Download Plots (.zip)", fixed = TRUE)
+
   app$click(selector = "#go_to_export")
   wait_for_tab(app, "pan_8")
 
