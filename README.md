@@ -24,7 +24,7 @@ Tool](https://019f7142-d057-c4b5-68a3-3421b30aab9e.share.connect.posit.cloud/)
 
 ## Access the App’s Code
 
-Click [here](https://github.com/KamrynMansfield/TRiP) to access the
+Click [here](https://github.com/OneBusAway/TRiP) to access the
 github repository for the TRiP Tool Shiny App.
 
 The R code below will install the development version of the TRiP R
@@ -35,7 +35,7 @@ Shiny App.
 
 ``` r
 # install.packages("pak")
-pak::pak("KamrynMansfield/TRiP")
+pak::pak("OneBusAway/TRiP")
 ```
 
 ## Where the Code Is

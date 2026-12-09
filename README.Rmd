@@ -33,13 +33,13 @@ The goal of the TRiP Tool is to help small- to medium- sized transit agencies pr
 
 ## Access the App's Code
 
-Click [here](https://github.com/KamrynMansfield/TRiP) to access the github repository for the TRiP Tool Shiny App.
+Click [here](https://github.com/OneBusAway/TRiP) to access the github repository for the TRiP Tool Shiny App.
 
 The R code below will install the development version of the TRiP R package from [GitHub](https://github.com/). This is not recommended as the r package mainly exists to document the Shiny App, but you are welcome to install it in order to use the functions created for the Shiny App. 
 
 ``` r
 # install.packages("pak")
-pak::pak("KamrynMansfield/TRiP")
+pak::pak("OneBusAway/TRiP")
 ```
 
 ## Where the Code Is
