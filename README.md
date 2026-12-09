@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# TRiP <a href="https://kamrynmansfield.github.io/TRiP/"><img src="man/figures/logo.png" align="right" height="136" alt="TRiP website" /></a>
+# TRiP <a href="https://onebusaway.github.io/TRiP/"><img src="man/figures/logo.png" align="right" height="136" alt="TRiP website" /></a>
 
 <!-- badges: start -->
 
@@ -24,8 +24,8 @@ Tool](https://019f7142-d057-c4b5-68a3-3421b30aab9e.share.connect.posit.cloud/)
 
 ## Access the App’s Code
 
-Click [here](https://github.com/KamrynMansfield/TRiP) to access the
-github repository for the TRiP Tool Shiny App.
+Click [here](https://github.com/OneBusAway/TRiP) to access the github
+repository for the TRiP Tool Shiny App.
 
 The R code below will install the development version of the TRiP R
 package from [GitHub](https://github.com/). This is not recommended as
@@ -35,7 +35,7 @@ Shiny App.
 
 ``` r
 # install.packages("pak")
-pak::pak("KamrynMansfield/TRiP")
+pak::pak("OneBusAway/TRiP")
 ```
 
 ## Where the Code Is

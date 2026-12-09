@@ -43,8 +43,8 @@ Imports:
     rlang,
     mirai (>= 2.2.0),
     promises
-URL: https://github.com/KamrynMansfield/TRiP, https://kamrynmansfield.github.io/TRiP/
-BugReports: https://github.com/KamrynMansfield/TRiP/issues
+URL: https://github.com/OneBusAway/TRiP, https://onebusaway.github.io/TRiP/
+BugReports: https://github.com/OneBusAway/TRiP/issues
 Depends: 
     R (>= 4.1)
 LazyData: true
