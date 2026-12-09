@@ -32,7 +32,7 @@ Returns the appropriate epsg code as an integer
 ## Details
 
 In TRiP this is called by
-[`create_intersecting_tract_percentages()`](https://kamrynmansfield.github.io/TRiP/reference/create_intersecting_tract_percentages.md)
+[`create_intersecting_tract_percentages()`](https://onebusaway.github.io/TRiP/reference/create_intersecting_tract_percentages.md)
 before the quarter-mile route buffer is drawn, because buffering by a
 distance in meters requires a projected coordinate system.
 

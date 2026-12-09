@@ -25,7 +25,7 @@ check_coefficients(model, extra_vars)
   A named character vector of any additional variables the agency
   uploaded, in `c("Display Name" = "log_variable")` form, as produced by
   the `addnl_vars()` reactive in
-  [`app_server()`](https://kamrynmansfield.github.io/TRiP/reference/app_server.md).
+  [`app_server()`](https://onebusaway.github.io/TRiP/reference/app_server.md).
   These are appended to the lookup so custom columns get readable labels
   instead of `NA`.
 

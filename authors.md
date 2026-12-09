@@ -13,15 +13,15 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/KamrynMansfield/TRiP/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/OneBusAway/TRiP/blob/main/DESCRIPTION)
 
 Brakewood C, Mansfield K, Davis M (2026). *TRiP: TRiP Tool*. R package
-version 0.0.0.9000, <https://github.com/KamrynMansfield/TRiP>.
+version 0.0.0.9000, <https://github.com/OneBusAway/TRiP>.
 
     @Manual{,
       title = {TRiP: TRiP Tool},
       author = {Candace Brakewood and Kamryn Mansfield and Matthew Davis},
       year = {2026},
       note = {R package version 0.0.0.9000},
-      url = {https://github.com/KamrynMansfield/TRiP},
+      url = {https://github.com/OneBusAway/TRiP},
     }

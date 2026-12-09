@@ -39,7 +39,7 @@ forecast_ridership(
 - acs_data:
 
   Route-level monthly ACS data from
-  [`create_final_acs_data()`](https://kamrynmansfield.github.io/TRiP/reference/create_final_acs_data.md).
+  [`create_final_acs_data()`](https://onebusaway.github.io/TRiP/reference/create_final_acs_data.md).
 
 - gas_data:
 

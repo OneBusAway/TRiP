@@ -3,12 +3,12 @@
 Intersects the agency's route geometry against the internal
 `us_counties` data set and returns every county the routes touch. The
 resulting state and county FIPS codes are what
-[`get_tract_geometry()`](https://kamrynmansfield.github.io/TRiP/reference/get_tract_geometry.md)
+[`get_tract_geometry()`](https://onebusaway.github.io/TRiP/reference/get_tract_geometry.md)
 and
-[`pull_acs_data()`](https://kamrynmansfield.github.io/TRiP/reference/pull_acs_data.md)
+[`pull_acs_data()`](https://onebusaway.github.io/TRiP/reference/pull_acs_data.md)
 use to limit their Census queries, and the county polygons are also
 drawn as a grey background layer in
-[`make_route_leaflet()`](https://kamrynmansfield.github.io/TRiP/reference/make_route_leaflet.md).
+[`make_route_leaflet()`](https://onebusaway.github.io/TRiP/reference/make_route_leaflet.md).
 
 ## Usage
 
@@ -21,7 +21,7 @@ find_overlapping_counties(route_geom)
 - route_geom:
 
   The route geometry that was created with
-  [`get_gtfs_routes()`](https://kamrynmansfield.github.io/TRiP/reference/get_gtfs_routes.md).
+  [`get_gtfs_routes()`](https://onebusaway.github.io/TRiP/reference/get_gtfs_routes.md).
   Expected to be an `sf` object in EPSG:4326 (WGS 84).
 
 ## Value

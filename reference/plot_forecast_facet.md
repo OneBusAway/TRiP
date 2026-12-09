@@ -1,7 +1,7 @@
 # Plot forecasted UPT for all routes in a facet wrap
 
 Same chart as
-[`plot_forecast()`](https://kamrynmansfield.github.io/TRiP/reference/plot_forecast.md)
+[`plot_forecast()`](https://onebusaway.github.io/TRiP/reference/plot_forecast.md)
 but faceted, with one small panel per route. Each panel gets free y and
 x scales, since ridership levels differ by orders of magnitude between a
 trunk route and a coverage route and a shared scale would flatten the
@@ -31,7 +31,7 @@ A `ggplot` object with one facet per `route_id`.
 
 ## See also
 
-[`plot_forecast()`](https://kamrynmansfield.github.io/TRiP/reference/plot_forecast.md)
+[`plot_forecast()`](https://onebusaway.github.io/TRiP/reference/plot_forecast.md)
 for the single-route version used in the app.
 
 ## Examples

@@ -18,7 +18,7 @@ pull_acs_data(county_sf, years = 2024, key = NULL)
 - county_sf:
 
   the county sf object that was output by
-  [`find_overlapping_counties()`](https://kamrynmansfield.github.io/TRiP/reference/find_overlapping_counties.md)
+  [`find_overlapping_counties()`](https://onebusaway.github.io/TRiP/reference/find_overlapping_counties.md)
 
 - years:
 

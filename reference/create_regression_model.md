@@ -28,9 +28,9 @@ create_regression_model(
 
   Organized ACS data pulled from the census API using a few functions
   like
-  [`pull_acs_data()`](https://kamrynmansfield.github.io/TRiP/reference/pull_acs_data.md)
+  [`pull_acs_data()`](https://onebusaway.github.io/TRiP/reference/pull_acs_data.md)
   and
-  [`create_final_acs_data()`](https://kamrynmansfield.github.io/TRiP/reference/create_final_acs_data.md)
+  [`create_final_acs_data()`](https://onebusaway.github.io/TRiP/reference/create_final_acs_data.md)
 
 - gas_data:
 
@@ -60,7 +60,7 @@ clustered by route. Absorbing `route_id` means every route gets its own
 intercept, so the coefficients describe within-route variation over time
 rather than differences between routes. Because both sides are logged,
 the coefficients are elasticities, which is what
-[`forecast_ridership()`](https://kamrynmansfield.github.io/TRiP/reference/forecast_ridership.md)
+[`forecast_ridership()`](https://onebusaway.github.io/TRiP/reference/forecast_ridership.md)
 relies on.
 
 ## See also

@@ -3,4 +3,4 @@
 ### All vignettes
 
 - [Detailed
-  Look](https://kamrynmansfield.github.io/TRiP/articles/detailed_look.md):
+  Look](https://onebusaway.github.io/TRiP/articles/detailed_look.md):

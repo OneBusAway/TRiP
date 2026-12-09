@@ -24,17 +24,17 @@ in this package:
 ## Getting started
 
 Launch the application with
-[`run_app()`](https://kamrynmansfield.github.io/TRiP/reference/run_app.md).
+[`run_app()`](https://onebusaway.github.io/TRiP/reference/run_app.md).
 
 ## See also
 
 Useful links:
 
-- <https://github.com/KamrynMansfield/TRiP>
+- <https://github.com/OneBusAway/TRiP>
 
-- <https://kamrynmansfield.github.io/TRiP/>
+- <https://onebusaway.github.io/TRiP/>
 
-- Report bugs at <https://github.com/KamrynMansfield/TRiP/issues>
+- Report bugs at <https://github.com/OneBusAway/TRiP/issues>
 
 ## Author
 

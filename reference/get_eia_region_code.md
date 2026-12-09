@@ -16,7 +16,7 @@ get_eia_region_code(counties_df)
 - counties_df:
 
   The dataframe created from the function
-  [`find_overlapping_counties()`](https://kamrynmansfield.github.io/TRiP/reference/find_overlapping_counties.md)
+  [`find_overlapping_counties()`](https://onebusaway.github.io/TRiP/reference/find_overlapping_counties.md)
 
 ## Value
 

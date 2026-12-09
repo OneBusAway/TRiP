@@ -1,7 +1,7 @@
 # Organize Pulled ACS Data
 
 Takes the per-year list returned by
-[`pull_acs_data()`](https://kamrynmansfield.github.io/TRiP/reference/pull_acs_data.md),
+[`pull_acs_data()`](https://onebusaway.github.io/TRiP/reference/pull_acs_data.md),
 stacks it into a single long data frame, renames the cryptic ACS
 variable IDs to readable names, pivots to one column per variable, and
 converts the raw commute and vehicle counts into percentages of the
@@ -18,7 +18,7 @@ combine_acs_data(pulled_acs_list)
 - pulled_acs_list:
 
   The nested list created by
-  [`pull_acs_data()`](https://kamrynmansfield.github.io/TRiP/reference/pull_acs_data.md).
+  [`pull_acs_data()`](https://onebusaway.github.io/TRiP/reference/pull_acs_data.md).
   Should contain only successful year elements; check that the `errors`
   element is absent before calling this.
 

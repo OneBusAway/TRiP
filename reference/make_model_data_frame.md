@@ -29,7 +29,7 @@ make_model_data_frame(
 - acs_data:
 
   Route-level monthly ACS data, as returned by
-  [`create_final_acs_data()`](https://kamrynmansfield.github.io/TRiP/reference/create_final_acs_data.md).
+  [`create_final_acs_data()`](https://onebusaway.github.io/TRiP/reference/create_final_acs_data.md).
   Must contain `route_id`, `date`, and the ACS variable columns.
 
 - gas_data:

@@ -2,7 +2,7 @@
 
 Aggregates tract-level ACS estimates up to the route level using the
 buffer overlap weights from
-[`create_intersecting_tract_percentages()`](https://kamrynmansfield.github.io/TRiP/reference/create_intersecting_tract_percentages.md),
+[`create_intersecting_tract_percentages()`](https://onebusaway.github.io/TRiP/reference/create_intersecting_tract_percentages.md),
 then converts the annual series into a continuous monthly series between
 `start_month` and `end_month`. Annual observations are anchored to
 December of their year; months in between are linearly interpolated, and
@@ -25,13 +25,13 @@ create_final_acs_data(
 - combined_acs_data:
 
   output from the
-  [`combine_acs_data()`](https://kamrynmansfield.github.io/TRiP/reference/combine_acs_data.md)
+  [`combine_acs_data()`](https://onebusaway.github.io/TRiP/reference/combine_acs_data.md)
   function
 
 - intersecting_tracts:
 
   output from the
-  [`create_intersecting_tract_percentages()`](https://kamrynmansfield.github.io/TRiP/reference/create_intersecting_tract_percentages.md)
+  [`create_intersecting_tract_percentages()`](https://onebusaway.github.io/TRiP/reference/create_intersecting_tract_percentages.md)
   function
 
 - start_month:
@@ -49,9 +49,9 @@ create_final_acs_data(
 A data frame with one row per route per month between `start_month` and
 `end_month`, a `date` column, and one column per ACS variable. This is
 the `acs_data` argument expected by
-[`create_regression_model()`](https://kamrynmansfield.github.io/TRiP/reference/create_regression_model.md),
+[`create_regression_model()`](https://onebusaway.github.io/TRiP/reference/create_regression_model.md),
 `create_regression_model_forced()`, and
-[`forecast_ridership()`](https://kamrynmansfield.github.io/TRiP/reference/forecast_ridership.md).
+[`forecast_ridership()`](https://onebusaway.github.io/TRiP/reference/forecast_ridership.md).
 
 ## Details
 

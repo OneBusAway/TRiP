@@ -29,7 +29,7 @@ An `sf` data frame with one row per route, containing a `route_id`
 column and the unioned line geometry for that route, in EPSG:4326. The
 `route_id` values must match the `route_id` values in the uploaded
 ridership spreadsheet;
-[`app_server()`](https://kamrynmansfield.github.io/TRiP/reference/app_server.md)
+[`app_server()`](https://onebusaway.github.io/TRiP/reference/app_server.md)
 checks this and blocks the user if they disagree.
 
 ## Details

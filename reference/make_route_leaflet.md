@@ -17,18 +17,18 @@ make_route_leaflet(routes_sf, county_sf = NULL)
 
   An `sf` object of route geometries with a `route_id` column, as
   returned by
-  [`get_gtfs_routes()`](https://kamrynmansfield.github.io/TRiP/reference/get_gtfs_routes.md).
+  [`get_gtfs_routes()`](https://onebusaway.github.io/TRiP/reference/get_gtfs_routes.md).
 
 - county_sf:
 
   An `sf` object of county polygons, as returned by
-  [`find_overlapping_counties()`](https://kamrynmansfield.github.io/TRiP/reference/find_overlapping_counties.md),
+  [`find_overlapping_counties()`](https://onebusaway.github.io/TRiP/reference/find_overlapping_counties.md),
   drawn as a grey reference layer.
 
 ## Value
 
 A `leaflet` htmlwidget, rendered by `renderLeaflet()` in
-[`app_server()`](https://kamrynmansfield.github.io/TRiP/reference/app_server.md).
+[`app_server()`](https://onebusaway.github.io/TRiP/reference/app_server.md).
 
 ## Examples
 

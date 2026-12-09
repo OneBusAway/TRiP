@@ -1,7 +1,7 @@
 # Application User Interface
 
 Builds the top-level UI. Not intended to be called directly; use
-[`run_app()`](https://kamrynmansfield.github.io/TRiP/reference/run_app.md)
+[`run_app()`](https://onebusaway.github.io/TRiP/reference/run_app.md)
 instead.
 
 ## Usage
@@ -20,7 +20,7 @@ containing the full UI definition.
 
 The panel IDs are `"pan_1"` through `"pan_8"`, matching the eight
 workflow steps listed in the file header.
-[`app_server()`](https://kamrynmansfield.github.io/TRiP/reference/app_server.md)
+[`app_server()`](https://onebusaway.github.io/TRiP/reference/app_server.md)
 moves the user between them with
 `bslib::nav_select("main_nav", "pan_n")` once each step's prerequisites
 are satisfied.
@@ -34,5 +34,5 @@ succeeded. These include `screening_button_placeholder`,
 
 ## See also
 
-[`app_server()`](https://kamrynmansfield.github.io/TRiP/reference/app_server.md)
+[`app_server()`](https://onebusaway.github.io/TRiP/reference/app_server.md)
 for the corresponding server logic.

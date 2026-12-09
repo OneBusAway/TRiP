@@ -11,15 +11,15 @@ agencies predict their future bus ridership.
 ## Accessing the App
 
 [Download the PDF Users
-Manual](https://kamrynmansfield.github.io/TRiP/user_guide.pdf)
+Manual](https://onebusaway.github.io/TRiP/user_guide.pdf)
 
 [Open TRiP
 Tool](https://019f7142-d057-c4b5-68a3-3421b30aab9e.share.connect.posit.cloud/)
 
 ## Access the App’s Code
 
-Click [here](https://github.com/KamrynMansfield/TRiP) to access the
-github repository for the TRiP Tool Shiny App.
+Click [here](https://github.com/OneBusAway/TRiP) to access the github
+repository for the TRiP Tool Shiny App.
 
 The R code below will install the development version of the TRiP R
 package from [GitHub](https://github.com/). This is not recommended as
@@ -30,7 +30,7 @@ Shiny App.
 ``` r
 
 # install.packages("pak")
-pak::pak("KamrynMansfield/TRiP")
+pak::pak("OneBusAway/TRiP")
 ```
 
 ## Where the Code Is
@@ -86,7 +86,7 @@ shiny::runApp()
 
 This command runs `app.R`, which loads the package from the source files
 and calls
-[`run_app()`](https://kamrynmansfield.github.io/TRiP/reference/run_app.md).
+[`run_app()`](https://onebusaway.github.io/TRiP/reference/run_app.md).
 
 ### Run the Tests
 
@@ -273,11 +273,11 @@ These are the times of the slow steps for the two agencies:
 A user can upload files of up to 100 MB each. `TRIP_MAX_UPLOAD_MB` sets
 a different limit. 100 MB is the largest request that Cloudflare lets
 through on its Free and Pro plans.
-[`run_app()`](https://kamrynmansfield.github.io/TRiP/reference/run_app.md)
+[`run_app()`](https://onebusaway.github.io/TRiP/reference/run_app.md)
 sets this limit with the `shiny.maxRequestSize` option. If that option
 is set before
-[`run_app()`](https://kamrynmansfield.github.io/TRiP/reference/run_app.md)
-is called, the app does not change it.
+[`run_app()`](https://onebusaway.github.io/TRiP/reference/run_app.md) is
+called, the app does not change it.
 
 The app reads only `trips.txt` and `shapes.txt` from a GTFS zip file, a
 part at a time. A large `stop_times.txt` does not increase the memory

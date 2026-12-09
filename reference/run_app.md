@@ -31,7 +31,7 @@ feeds, so the cap is raised to 100 MB unless `shiny.maxRequestSize` is
 already set. The `TRIP_MAX_UPLOAD_MB` environment variable sets a
 different cap. 100 MB is the largest request that Cloudflare lets
 through on its Free and Pro plans.
-[`get_gtfs_routes()`](https://kamrynmansfield.github.io/TRiP/reference/get_gtfs_routes.md)
+[`get_gtfs_routes()`](https://onebusaway.github.io/TRiP/reference/get_gtfs_routes.md)
 streams the feed, so large uploads don't need a matching amount of
 memory.
 
@@ -46,11 +46,10 @@ health check of the hosting platform and for an uptime monitor.
 
 ## See also
 
-[`app_ui()`](https://kamrynmansfield.github.io/TRiP/reference/app_ui.md)
-and
-[`app_server()`](https://kamrynmansfield.github.io/TRiP/reference/app_server.md)
+[`app_ui()`](https://onebusaway.github.io/TRiP/reference/app_ui.md) and
+[`app_server()`](https://onebusaway.github.io/TRiP/reference/app_server.md)
 for the UI and server definitions, and
-[`check_dependencies()`](https://kamrynmansfield.github.io/TRiP/reference/check_dependencies.md)
+[`check_dependencies()`](https://onebusaway.github.io/TRiP/reference/check_dependencies.md)
 to check the servers the app gets data from.
 
 ## Examples
