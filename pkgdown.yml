@@ -1,9 +1,8 @@
 pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
-articles:
-  detailed_look: detailed_look.html
-last_built: 2026-12-09T19:02Z
+articles: {}
+last_built: 2026-12-10T06:17Z
 urls:
   reference: https://onebusaway.github.io/TRiP/reference
   article: https://onebusaway.github.io/TRiP/articles
