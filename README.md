@@ -19,8 +19,11 @@ agencies predict their future bus ridership.
 
 [Download the PDF Users Manual](user_guide.pdf)
 
-[Open TRiP
-Tool](https://019f7142-d057-c4b5-68a3-3421b30aab9e.share.connect.posit.cloud/)
+[Watch the video tutorial](https://youtu.be/1Rq_zHnDRY4)
+
+[Open TRiP Tool](https://trip-app.onebusawaycloud.com)
+
+[Contact the authors and maintainers](mailto:trip-app@onebusaway.org)
 
 ## Access the App’s Code
 
